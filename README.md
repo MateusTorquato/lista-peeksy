@@ -31,4 +31,4 @@ Do not show prices. Product URLs are `/p/<n>/` (the `n` column in the CSV). Affi
 
 ## Product images
 
-Amazon Associates policy does not allow storing or caching Amazon product photos. The site uses a brand-colored emoji tile instead of listing images. Do not add Amazon product photos until the account is eligible for Product Advertising API / Creators API.
+Amazon Associates policy does not allow storing or caching Amazon product photos. Original AI studio images (no Amazon listing photos, no logos) live in `data/site-images/<n>.png` and are resized to `site/assets/img/items/<n>.jpg` on build, falling back to an emoji tile if absent.

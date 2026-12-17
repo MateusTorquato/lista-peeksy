@@ -72,6 +72,7 @@ def load_products() -> list[dict]:
                     "category": category,
                     "blurb": blurb,
                     "icon": resolve_icon(c.get("icon", ""), category),
+                    "img": prepare_item_image(n),
                     "url": affiliate_url(asin),
                     "href": f"p/{n}/",
                 }
@@ -128,10 +129,30 @@ def make_favicon(src_circle: Path) -> None:
     im.resize((180, 180), Image.Resampling.LANCZOS).save(IMG_OUT / "apple-touch.png", "PNG")
 
 
-def tile(category: str, icon: str) -> str:
+def prepare_item_image(n: int) -> str | None:
+    src = DATA / "site-images" / f"{n}.png"
+    if not src.exists():
+        return None
+    out_dir = IMG_OUT / "items"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    dest = out_dir / f"{n}.jpg"
+    im = Image.open(src).convert("RGB")
+    im = im.resize((640, 640), Image.Resampling.LANCZOS)
+    im.save(dest, "JPEG", quality=88, optimize=True, progressive=True)
+    return f"assets/img/items/{n}.jpg"
+
+
+def media_markup(page_dir: str, p: dict, eager: bool = False) -> str:
+    if p.get("img"):
+        src = rel(page_dir, p["img"])
+        loading = "eager" if eager else "lazy"
+        return (
+            f'<img src="{html.escape(src, True)}" alt="{html.escape(p["name"], True)}" '
+            f'width="640" height="640" loading="{loading}">'
+        )
     return (
-        f'<span class="tile" data-category="{html.escape(category, True)}" aria-hidden="true">'
-        f'<span class="tile-icon">{html.escape(icon)}</span>'
+        f'<span class="tile" data-category="{html.escape(p["category"], True)}" aria-hidden="true">'
+        f'<span class="tile-icon">{html.escape(p["icon"])}</span>'
         f"</span>"
     )
 
@@ -201,14 +222,14 @@ def amazon_btn(url: str, class_name: str = "btn") -> str:
 
 def write_home(products: list[dict]) -> None:
     cards = []
-    for p in products:
+    for idx, p in enumerate(products):
         search = " ".join(
             x for x in [p["name"], p["blurb"], p["category"], p["asin"], str(p["n"])] if x
         )
         cards.append(
             f"""    <li data-product data-category="{html.escape(p['category'], True)}" data-search="{html.escape(search, True)}">
       <article class="card">
-        <a class="card-media" href="{html.escape(p['href'], True)}">{tile(p['category'], p['icon'])}</a>
+        <a class="card-media" href="{html.escape(p['href'], True)}">{media_markup('', p, eager=(idx < 4))}</a>
         <div class="card-body">
           <a class="card-link" href="{html.escape(p['href'], True)}">
             <h2>{html.escape(p['name'])}</h2>
@@ -249,7 +270,7 @@ def write_product(p: dict) -> None:
   <div class="wrap">
     <a class="back" href="{rel(page_dir, "") or "./"}">← All finds</a>
     <article class="product">
-      <div class="product-media">{tile(p['category'], p['icon'])}</div>
+      <div class="product-media">{media_markup(page_dir, p, eager=True)}</div>
       <h1>{html.escape(p["name"])}</h1>
       <p class="cat-label">{html.escape(p["category"])}</p>
       {blurb}
