@@ -21,6 +21,7 @@ Do not show prices. Product URLs are `/p/<n>/` (the `n` column in the CSV). Affi
    - `name_en` — English title
    - `category` — free text; any new value automatically becomes a filter chip (empty → `Other`). Chip order = first appearance in the CSV.
    - `blurb_en` — one or two lines, no invented ratings or prices
+   - `has_video` — `yes` to publish on the site (only products with a video are shown); `no` keeps it staged
    - `icon` — optional emoji for the product tile. If empty, the build uses a category default (Pets 🐾, Cleaning 🧽, Home & Organization 🏠, otherwise 🛍️).
 3. Run `python3 build.py`. Output is `site/`.
 

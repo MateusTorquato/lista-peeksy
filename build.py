@@ -59,6 +59,8 @@ def load_products() -> list[dict]:
             n = int(row["n"])
             asin = row["asin"].strip()
             c = content.get(n, {})
+            if (c.get("has_video") or "").strip().lower() not in ("yes", "true", "1"):
+                continue
             name = (c.get("name_en") or row["produto"]).strip()
             category = (c.get("category") or "").strip() or FALLBACK_CAT
             blurb = (c.get("blurb_en") or "").strip()
