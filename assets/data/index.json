@@ -1,45 +1,5 @@
 [
   {
-    "n": 1,
-    "asin": "B00BAGTNAQ",
-    "name": "ChomChom Roller",
-    "category": "Pets",
-    "blurb": "Pulls pet hair off couches and beds, no refills, no batteries.",
-    "icon": "🐾",
-    "href": "p/1/",
-    "url": "https://www.amazon.ca/dp/B00BAGTNAQ?tag=peeksyshop-20"
-  },
-  {
-    "n": 2,
-    "asin": "B0C3G9LFYS",
-    "name": "ACE2ACE Pet Hair Remover",
-    "category": "Pets",
-    "blurb": "Reusable roller that lifts stubborn fur from sofas and car seats.",
-    "icon": "🐾",
-    "href": "p/2/",
-    "url": "https://www.amazon.ca/dp/B0C3G9LFYS?tag=peeksyshop-20"
-  },
-  {
-    "n": 3,
-    "asin": "B0DG1X5KHM",
-    "name": "Jkanti Automatic Cat Ball",
-    "category": "Pets",
-    "blurb": "Rechargeable rolling ball that keeps your cat busy while you're out.",
-    "icon": "🐾",
-    "href": "p/3/",
-    "url": "https://www.amazon.ca/dp/B0DG1X5KHM?tag=peeksyshop-20"
-  },
-  {
-    "n": 4,
-    "asin": "B0C7GMX4FT",
-    "name": "YVE LIFE Laser Cat Toy",
-    "category": "Pets",
-    "blurb": "Automatic laser play so your cat gets a workout without you.",
-    "icon": "🐾",
-    "href": "p/4/",
-    "url": "https://www.amazon.ca/dp/B0C7GMX4FT?tag=peeksyshop-20"
-  },
-  {
     "n": 5,
     "asin": "B01MYNCHLK",
     "name": "Dexas MudBuster (Small)",
@@ -68,26 +28,6 @@
     "icon": "🏠",
     "href": "p/7/",
     "url": "https://www.amazon.ca/dp/B0BDF8CVBN?tag=peeksyshop-20"
-  },
-  {
-    "n": 8,
-    "asin": "B0D28YKSC8",
-    "name": "Disposable Toilet Brush + 50 Refills",
-    "category": "Cleaning",
-    "blurb": "Scrub, then drop the head in the trash. No gross brush.",
-    "icon": "🧽",
-    "href": "p/8/",
-    "url": "https://www.amazon.ca/dp/B0D28YKSC8?tag=peeksyshop-20"
-  },
-  {
-    "n": 9,
-    "asin": "B07PLHBVZQ",
-    "name": "Hibag Compression Bags (12-pack)",
-    "category": "Home & Organization",
-    "blurb": "Roll-up bags that shrink bulky clothes, no pump needed.",
-    "icon": "🏠",
-    "href": "p/9/",
-    "url": "https://www.amazon.ca/dp/B07PLHBVZQ?tag=peeksyshop-20"
   },
   {
     "n": 10,
