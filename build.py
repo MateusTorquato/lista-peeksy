@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the Peeksy Picks static site from data/links.csv + data/content.csv."""
+"""Generate the Peeksy Shop static site from data/links.csv + data/content.csv."""
 
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ DEFAULT_ICONS = {
     "Pets": "🐾",
     "Cleaning": "🧽",
     "Home & Organization": "🏠",
+    "Travel & Organization": "🧳",
 }
 FALLBACK_ICON = "🛍️"
 
@@ -144,7 +145,7 @@ def head(page_dir: str, title: str, extra: str = "") -> str:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)}</title>
-  <meta name="description" content="Peeksy Picks — recommended everyday finds on Amazon.ca">
+  <meta name="description" content="Peeksy Shop — recommended everyday finds on Amazon.ca">
   <link rel="stylesheet" href="{css}">
   <link rel="icon" type="image/png" href="{icon}">
   <link rel="apple-touch-icon" href="{touch}">
@@ -172,9 +173,9 @@ def header(page_dir: str, show_search: bool, active_cat: str | None = None) -> s
     </nav>"""
     return f"""  <header class="hero">
     <a class="brand" href="{home}">
-      <img class="brand-mark" src="{logo}" alt="Peeksy Picks" width="88" height="88">
+      <img class="brand-mark" src="{logo}" alt="Peeksy Shop" width="88" height="88">
       <div>
-        <h1>Peeksy <span>Picks</span></h1>
+        <h1>Peeksy <span>Shop</span></h1>
         <p class="tagline">Recommended everyday finds · Amazon.ca</p>
       </div>
     </a>{search}
@@ -184,7 +185,7 @@ def header(page_dir: str, show_search: bool, active_cat: str | None = None) -> s
 def footer() -> str:
     return f"""  <footer>
     <p>{DISCLOSURE}</p>
-    <p>Peeksy Picks</p>
+    <p>Peeksy Shop</p>
   </footer>"""
 
 
@@ -217,7 +218,7 @@ def write_home(products: list[dict]) -> None:
     </li>"""
         )
     js = rel("", "assets/js/app.js")
-    doc = f"""{head("", "Peeksy Picks — Recommended everyday finds")}
+    doc = f"""{head("", "Peeksy Shop — Recommended everyday finds")}
 <body>
 {header("", True)}
   <main>
@@ -239,7 +240,7 @@ def write_product(p: dict) -> None:
     dest = SITE / page_dir
     dest.mkdir(parents=True, exist_ok=True)
     blurb = f'<p class="blurb">{html.escape(p["blurb"])}</p>' if p["blurb"] else ""
-    title = f'{p["name"]} — Peeksy Picks'
+    title = f'{p["name"]} — Peeksy Shop'
     doc = f"""{head(page_dir, title)}
 <body class="page-product">
 {header(page_dir, False)}

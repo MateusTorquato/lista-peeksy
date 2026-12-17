@@ -1,6 +1,6 @@
-# Peeksy Picks
+# Peeksy Shop
 
-Static, mobile-first Amazon.ca affiliate list for the Peeksy Picks link-in-bio. English. Generated from CSV — no framework.
+Static, mobile-first Amazon.ca affiliate list for the Peeksy Shop link-in-bio. English. Generated from CSV — no framework.
 
 ## Preview locally
 
