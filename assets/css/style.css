@@ -314,3 +314,16 @@ footer a { color: var(--purple); }
 }
 .page-product .hero { padding-bottom: 1.4rem; }
 .page-product .hero .disclosure-top { display: none; }
+
+.card-media img,
+.product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.card-media,
+.product-media {
+  background: var(--cream);
+  border: 1px solid var(--line);
+}
